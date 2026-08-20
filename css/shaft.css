@@ -1,0 +1,160 @@
+/* ═══════════════════════════════════════════════════════════════
+   THE SHAFT — a vertical cut through 118 metres of dead network
+   ═══════════════════════════════════════════════════════════════ */
+
+#shaft{position:relative;z-index:10;width:100%}
+
+/* ── mouth of the shaft ─────────────────────────────────────── */
+.shaft-intro{
+  min-height:100svh;display:flex;flex-direction:column;justify-content:center;
+  padding:14vh clamp(20px,7vw,110px) 12vh;max-width:1240px;
+}
+.shaft-intro .kicker{margin-bottom:clamp(20px,4vh,40px)}
+
+.title{
+  font-weight:300;line-height:.86;margin-bottom:clamp(26px,5vh,52px);
+  display:flex;flex-direction:column;
+}
+.title span{display:block}
+.title .t1{
+  font-size:clamp(34px,8.2vw,116px);letter-spacing:.02em;
+  color:var(--bone);
+}
+.title .t2{
+  font-size:clamp(34px,8.2vw,116px);letter-spacing:.02em;
+  margin-left:clamp(18px,7vw,110px);color:var(--bone);
+}
+.title .t2 em{font-style:normal;color:var(--oxide)}
+.title .t3{
+  font-family:var(--serif);font-style:italic;font-weight:300;
+  font-size:clamp(44px,11vw,168px);letter-spacing:-.02em;line-height:.9;
+  margin-top:.06em;margin-left:clamp(60px,26vw,420px);
+  color:transparent;-webkit-text-stroke:1px var(--ash-2);
+}
+.title:hover .t3{-webkit-text-stroke-color:var(--flare)}
+
+.lede{
+  max-width:56ch;font-size:clamp(12px,1.5vw,14px);line-height:2;
+  color:var(--bone-dim);margin-bottom:14px;
+}
+.lede.dim{color:var(--ash)}
+
+.scroll-cue{position:absolute;bottom:5vh;left:clamp(20px,7vw,110px);display:flex;flex-direction:column;gap:5px}
+.scroll-cue span{width:26px;height:1px;background:var(--ash-2);animation:cue 2.4s var(--tick) infinite}
+.scroll-cue span:nth-child(2){animation-delay:.16s;width:16px}
+.scroll-cue span:nth-child(3){animation-delay:.32s;width:8px}
+@keyframes cue{0%,100%{opacity:.15;transform:translateY(0)}45%{opacity:.9;transform:translateY(5px)}}
+
+/* ── a stratum band ─────────────────────────────────────────── */
+.stratum{
+  position:relative;min-height:112svh;
+  padding:16vh clamp(20px,7vw,110px);
+  display:flex;align-items:center;
+  border-top:1px solid var(--line);
+}
+.stratum::before{
+  /* sediment bedding plane */
+  content:"";position:absolute;left:0;right:0;top:0;height:34vh;pointer-events:none;
+  background:repeating-linear-gradient(to bottom,
+    rgba(231,225,210,.028) 0 1px,transparent 1px 6px,
+    rgba(231,225,210,.014) 6px 7px,transparent 7px 17px);
+  mask-image:linear-gradient(to bottom,#000,transparent);
+  -webkit-mask-image:linear-gradient(to bottom,#000,transparent);
+}
+.stratum[data-align="right"]{justify-content:flex-end;text-align:right}
+.stratum[data-align="right"] .st-body{align-items:flex-end}
+.stratum[data-align="center"]{justify-content:center;text-align:center}
+.stratum[data-align="center"] .st-body{align-items:center}
+
+.st-inner{position:relative;width:min(720px,100%);transform:translate3d(var(--px,0),var(--py,0),0)}
+.st-depth{
+  font-size:9px;letter-spacing:.3em;color:var(--ash-2);margin-bottom:18px;
+  display:flex;gap:14px;flex-wrap:wrap;
+}
+.stratum[data-align="right"] .st-depth{justify-content:flex-end}
+.stratum[data-align="center"] .st-depth{justify-content:center}
+.st-depth b{font-weight:400;color:var(--accent)}
+
+.st-year{
+  font-size:clamp(56px,16vw,190px);line-height:.82;font-weight:300;
+  letter-spacing:-.02em;color:transparent;-webkit-text-stroke:1px var(--accent);
+  transition:color .9s var(--tick),-webkit-text-stroke-color .6s;
+  font-variant-numeric:tabular-nums;
+}
+.stratum.lit .st-year{color:color-mix(in srgb,var(--accent) 12%,transparent)}
+.st-name{
+  font-size:clamp(13px,2.3vw,22px);letter-spacing:.34em;color:var(--bone);
+  margin:8px 0 22px;text-transform:uppercase;
+}
+.st-body{display:flex;flex-direction:column;gap:16px;max-width:52ch}
+.st-note{font-size:clamp(11px,1.4vw,13px);line-height:1.95;color:var(--bone-dim)}
+.st-field{
+  font-size:10px;line-height:1.9;color:var(--ash-2);border-left:1px solid var(--line);
+  padding-left:14px;max-width:44ch;
+}
+.stratum[data-align="right"] .st-field{border-left:0;border-right:1px solid var(--line);padding:0 14px 0 0}
+.stratum[data-align="center"] .st-field{border:0;padding:0;border-top:1px solid var(--line);padding-top:12px}
+
+/* condition bar — how much of the stratum survived */
+.st-cond{display:flex;align-items:center;gap:10px;font-size:9px;letter-spacing:.22em;color:var(--ash-2)}
+.cond-bar{position:relative;width:min(220px,40vw);height:3px;background:var(--line)}
+.cond-bar i{position:absolute;inset:0;width:var(--w,50%);background:var(--accent);opacity:.55}
+.cond-bar::after{
+  content:"";position:absolute;inset:0;
+  background:repeating-linear-gradient(90deg,transparent 0 3px,var(--void) 3px 4px);
+}
+
+/* the seal you break to enter */
+.st-enter{
+  position:relative;align-self:flex-start;margin-top:12px;
+  display:inline-flex;align-items:center;gap:14px;
+  padding:14px 22px 14px 18px;border:1px solid var(--ash-2);
+  font-size:10px;letter-spacing:.32em;color:var(--bone);
+  overflow:hidden;transition:color .4s,border-color .4s;
+}
+.stratum[data-align="right"] .st-enter{align-self:flex-end}
+.stratum[data-align="center"] .st-enter{align-self:center}
+.st-enter::before{
+  content:"";position:absolute;inset:0;background:var(--accent);
+  transform:scaleX(0);transform-origin:left;transition:transform .5s var(--tick);
+}
+.st-enter:hover{color:var(--void);border-color:var(--accent)}
+.st-enter:hover::before{transform:scaleX(1)}
+.st-enter span,.st-enter i{position:relative}
+.st-enter i{
+  display:block;width:22px;height:1px;background:currentColor;
+  box-shadow:0 -3px 0 currentColor,0 3px 0 currentColor;
+}
+.st-enter.sealed{border-color:var(--line);color:var(--ash-2);cursor:not-allowed}
+.st-enter.sealed:hover::before{transform:scaleX(0)}
+
+/* core-sample column drawn beside each band */
+.st-core{
+  position:absolute;top:14vh;bottom:14vh;width:26px;
+  border:1px solid var(--line);overflow:hidden;opacity:.85;
+}
+.stratum[data-align="left"] .st-core{right:clamp(66px,11vw,180px)}
+.stratum[data-align="right"] .st-core{left:clamp(20px,7vw,110px)}
+.stratum[data-align="center"] .st-core{left:clamp(20px,5vw,70px)}
+.st-core i{display:block;width:100%}
+@media (max-width:900px){.st-core{display:none}}
+
+/* ── the tail ───────────────────────────────────────────────── */
+.shaft-foot{
+  min-height:60svh;display:flex;flex-direction:column;justify-content:center;gap:10px;
+  padding:0 clamp(20px,7vw,110px);border-top:1px solid var(--line);
+  font-size:10px;letter-spacing:.3em;color:var(--ash-2);
+}
+.shaft-foot p:first-child{color:var(--bone-dim)}
+
+@media (max-width:640px){
+  .stratum{min-height:100svh;padding:12vh 20px}
+  .title .t2{margin-left:8vw}
+  .title .t3{margin-left:16vw}
+}
+
+/* the surface, once it wants you back */
+.stratum.recall{--accent:var(--oxide)}
+.stratum.recall .st-year{-webkit-text-stroke-color:var(--oxide);opacity:.9}
+.stratum.recall .st-name{color:var(--oxide)}
+.stratum.recall .st-enter{border-color:var(--oxide);color:var(--oxide)}

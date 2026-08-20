@@ -1,0 +1,104 @@
+/* ═══════════════════════════════════════════════════════════════
+   2097 · THE LAST HUMAN BLOG
+   The only lit room in the museum. It does not stay lit.
+   --k = 0 (start, warm paper) → 1 (end, almost nothing)
+   ═══════════════════════════════════════════════════════════════ */
+
+.ch--2097{
+  --k:0;
+  --paper:#e9e3d4;
+  --ink:#211e19;
+  background:transparent;
+  padding:0;
+}
+.ch--2097 .paper{
+  position:relative;min-height:100svh;
+  background:
+    radial-gradient(120% 80% at 50% 0%,rgba(255,255,255,calc(.06 * (1 - var(--k)))),transparent 60%),
+    color-mix(in srgb,var(--paper) calc(100% - var(--k) * 96%), #06060a);
+  color:color-mix(in srgb,var(--ink) calc(100% - var(--k) * 88%), #6d675c);
+  transition:background 1.1s linear,color 1.1s linear;
+  padding:clamp(70px,12vh,130px) clamp(20px,7vw,100px) 22vh;
+  overflow:hidden;
+}
+/* dust that thickens as the light goes */
+.ch--2097 .paper::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  opacity:calc(var(--k) * .85);
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='d'><feTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='4'/></filter><rect width='220' height='220' filter='url(%23d)' opacity='.55'/></svg>");
+  mix-blend-mode:overlay;transition:opacity 1.2s linear;
+}
+.ch--2097 .paper::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(90% 70% at 50% 42%,transparent 30%,rgba(4,4,6,calc(var(--k) * .85)) 100%);
+  transition:background 1.1s linear;
+}
+
+.blog-wrap{position:relative;z-index:2;max-width:660px;margin:0 auto}
+.blog-hd{margin-bottom:clamp(46px,9vh,96px)}
+.blog-kicker{
+  font-family:var(--mono);font-size:9px;letter-spacing:.36em;text-transform:uppercase;
+  color:color-mix(in srgb,currentColor 55%,transparent);margin-bottom:22px;
+}
+.blog-title{
+  font-family:var(--serif);font-weight:300;font-size:clamp(30px,6.4vw,58px);
+  line-height:1.12;letter-spacing:-.01em;margin-bottom:16px;
+}
+.blog-title em{font-style:italic}
+.blog-by{font-family:var(--mono);font-size:10px;letter-spacing:.22em;color:color-mix(in srgb,currentColor 60%,transparent)}
+.blog-frame{
+  font-family:var(--mono);font-size:10px;line-height:1.95;margin-top:26px;
+  border-left:1px solid color-mix(in srgb,currentColor 22%,transparent);
+  padding-left:16px;color:color-mix(in srgb,currentColor 62%,transparent);max-width:52ch;
+}
+
+.entry{margin-bottom:clamp(58px,11vh,120px);opacity:.18;transform:translateY(14px);transition:opacity 1.4s var(--tick),transform 1.4s var(--tick)}
+.entry.seen{opacity:1;transform:none}
+.entry-date{
+  font-family:var(--mono);font-size:9.5px;letter-spacing:.3em;margin-bottom:20px;
+  color:color-mix(in srgb,currentColor 55%,transparent);
+  display:flex;gap:14px;align-items:center;
+}
+.entry-date::after{content:"";flex:1;height:1px;background:color-mix(in srgb,currentColor 18%,transparent)}
+.entry-h{font-family:var(--serif);font-weight:400;font-size:clamp(19px,3.4vw,28px);line-height:1.35;margin-bottom:18px}
+.entry p{
+  font-family:var(--serif);font-size:clamp(15px,2.1vw,18.5px);line-height:1.82;
+  margin-bottom:1.05em;letter-spacing:.004em;
+}
+.entry p:last-child{margin-bottom:0}
+.entry i{font-style:italic}
+.entry .aside{
+  font-family:var(--mono);font-size:11px;line-height:2;
+  color:color-mix(in srgb,currentColor 58%,transparent);
+  border-left:1px solid color-mix(in srgb,currentColor 20%,transparent);
+  padding-left:14px;margin:1.6em 0;
+}
+.entry .redact{
+  background:color-mix(in srgb,currentColor 82%,transparent);
+  color:transparent;padding:0 3px;border-radius:1px;user-select:all;
+}
+.entry .redact::selection{background:var(--oxide);color:#fff}
+.entry .redact.shown{background:none;color:inherit;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:4px}
+
+/* letters begin to drop out near the end */
+.entry .drop{opacity:calc(1 - var(--k) * 1.1);transition:opacity 1.4s linear}
+.entry.last p{letter-spacing:calc(var(--k) * .06em);transition:letter-spacing 1.6s linear}
+
+.blog-end{
+  margin-top:14vh;font-family:var(--mono);font-size:10.5px;line-height:2.1;
+  color:color-mix(in srgb,currentColor 60%,transparent);
+  border-top:1px solid color-mix(in srgb,currentColor 18%,transparent);padding-top:26px;
+}
+.blog-end b{font-weight:400;color:color-mix(in srgb,currentColor 92%,transparent)}
+.blog-end .curator{margin-top:20px;font-size:10px;line-height:2;letter-spacing:.06em}
+
+/* progress: a candle burning down the left edge */
+.blog-gauge{
+  position:fixed;left:0;top:0;bottom:0;width:2px;z-index:45;pointer-events:none;
+  background:color-mix(in srgb,var(--oxide) calc(18% + var(--k) * 60%),transparent);
+  clip-path:inset(0 0 calc(100% - var(--k) * 100%) 0);
+  transition:clip-path .35s linear;
+}
+@media (max-width:640px){
+  .ch--2097 .paper{padding:70px 20px 20vh}
+}

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NHA SITE-11 · RECOVERED NETWORK STRATA</title>
+<meta name="description" content="Noetic Heritage Authority, Department of Recovered Networks. Public access terminal for Site-11 excavation strata, 2026–2126.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/core.css">
+<link rel="stylesheet" href="css/shaft.css">
+<link rel="stylesheet" href="css/chambers.css">
+<link rel="stylesheet" href="css/blog.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230b0a09'/%3E%3Cpath d='M2 3h12M2 8h8M2 13h12' stroke='%23e6e1d3' stroke-width='1.2'/%3E%3C/svg%3E">
+</head>
+<body class="pre-boot">
+
+<!-- ── ATMOSPHERE ─────────────────────────────────────────────── -->
+<canvas id="field" aria-hidden="true"></canvas>
+<div id="vignette" aria-hidden="true"></div>
+<div id="grain" aria-hidden="true"></div>
+<div id="scan" aria-hidden="true"></div>
+<div id="flash" aria-hidden="true"></div>
+
+<!-- ── COLD START ─────────────────────────────────────────────── -->
+<section id="boot" aria-label="Terminal cold start">
+  <div class="boot-frame">
+    <pre class="boot-head" aria-hidden="true">
+ ███  NOETIC HERITAGE AUTHORITY
+ ░░░  DEPARTMENT OF RECOVERED NETWORKS
+ ░    SITE-11 · "THE SHALLOWS" · CONTINENTAL LANDFILL SHELF 4</pre>
+    <div id="boot-log" class="boot-log" role="log" aria-live="polite"></div>
+    <div id="boot-gate" class="boot-gate" hidden>
+      <p class="gate-copy">A carrier is present on the visitor channel.</p>
+      <p class="gate-copy dim">Machines release the plate immediately. People do not.</p>
+      <button id="plate" class="plate" aria-label="Press and hold the contact plate to enter">
+        <svg viewBox="0 0 120 120" aria-hidden="true">
+          <circle class="plate-track" cx="60" cy="60" r="52"></circle>
+          <circle class="plate-fill" cx="60" cy="60" r="52"></circle>
+        </svg>
+        <span class="plate-label">HOLD</span>
+      </button>
+      <p class="gate-hint" id="gate-hint">contact plate — press and hold</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── INSTRUMENTS (not a navbar) ─────────────────────────────── -->
+<div id="hud" hidden>
+  <div class="hud-tl">
+    <div class="sigil" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="hud-read">
+      <span class="hud-k">DEPTH</span>
+      <span class="hud-v" id="rd-depth">000.0</span><span class="hud-u">m</span>
+    </div>
+    <div class="hud-read sub">
+      <span class="hud-k">STRATUM</span>
+      <span class="hud-v sm" id="rd-stratum">OVERBURDEN</span>
+    </div>
+  </div>
+
+  <div class="hud-bl">
+    <button id="snd" class="chip" aria-pressed="false">SOUND · OFF</button>
+    <span class="chip static" id="rd-session">SESSION —</span>
+  </div>
+
+  <!-- stratigraphic scale = navigation -->
+  <nav id="scale" aria-label="Stratigraphic scale">
+    <div class="scale-rail"><span class="scale-head" id="scale-head"></span></div>
+    <ol class="scale-list" id="scale-list"></ol>
+  </nav>
+
+  <button id="exit-chamber" class="chip exit" hidden>◄ RETURN TO SHAFT</button>
+</div>
+
+<!-- ── THE SHAFT ──────────────────────────────────────────────── -->
+<main id="shaft" hidden>
+  <header class="shaft-intro">
+    <p class="kicker">PUBLIC ACCESS · CLEARANCE TIER 3 · NON-DESTRUCTIVE READ</p>
+    <h1 class="title">
+      <span class="t1">INTERNET</span>
+      <span class="t2">ARCHAEO<em>LOGY</em></span>
+      <span class="t3">2126</span>
+    </h1>
+    <p class="lede">
+      Between 2026 and 2101 a communications lattice covered this planet.
+      It was not built to last and no one was assigned to keep it.
+      What survives here survived by accident — in cold storage,
+      in abandoned mirrors, in the sediment of dead datacentres.
+    </p>
+    <p class="lede dim">
+      You are looking down a shaft cut through seventy-five years of that sediment.
+      Deeper is older. Scroll to descend.
+    </p>
+    <div class="scroll-cue" aria-hidden="true"><span></span><span></span><span></span></div>
+  </header>
+
+  <div id="strata"></div>
+
+  <footer class="shaft-foot">
+    <p>END OF CORED SECTION · 118.0 m</p>
+    <p class="dim">Below this depth the lattice is unindexed. Recovery is not funded.</p>
+  </footer>
+</main>
+
+<!-- ── CHAMBER (a stratum, opened) ────────────────────────────── -->
+<section id="chamber" hidden aria-live="polite"></section>
+
+<!-- ── WHISPER LAYER ──────────────────────────────────────────── -->
+<div id="whisper" aria-hidden="true"></div>
+
+<script src="js/state.js"></script>
+<script src="js/glyph.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/field.js"></script>
+<script src="js/content.js"></script>
+<script src="js/shaft.js"></script>
+<script src="js/s2026.js"></script>
+<script src="js/s2048.js"></script>
+<script src="js/s2061.js"></script>
+<script src="js/s2097.js"></script>
+<script src="js/s2126.js"></script>
+<script src="js/deep.js"></script>
+<script src="js/secrets.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
