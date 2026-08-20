@@ -2,10 +2,12 @@
 
 **NHA SITE-11 · RECOVERED NETWORK STRATA**
 
-> A public-access terminal in the year 2126, standing at the top of a 118-metre borehole cut through seventy-five years of dead internet.
+> A public-access terminal in the year 2126, standing at the top of a 118-metre borehole cut through seventy-five years of dead internet.  
 > **Deeper is older.**
 
 **[▶ ENTER THE ARCHIVE](https://daitoyamamotowork-arch.github.io/internet-archaeology-2126/)**
+
+![INTERNET ARCHAEOLOGY 2126](assets/preview.png)
 
 ---
 
